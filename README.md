@@ -1,6 +1,6 @@
 # Vulnerability Registry MCP Server
 
-An MCP Server that wraps a legacy vulnerability database and exposes it as tools for MCP-compatible LLM clients such as Claude Desktop.
+An MCP Server that wraps a legacy vulnerability database and exposes it as tools for any MCP-compatible LLM client.
 
 Also includes an optional agent CLI (Phase 2) powered by Groq that accepts natural language questions and synthesizes answers using the same tools.
 
@@ -64,25 +64,6 @@ npm run agent
 - `What is Log4Shell?`
 - `Which CVEs are still open?`
 - `Show me vulnerabilities published after 2023`
-
----
-
-## Connecting to Claude Desktop
-
-Add the following to your Claude Desktop config (`claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "vulnerability-registry": {
-      "command": "node",
-      "args": ["/absolute/path/to/vulnerability-server/dist/index.js"]
-    }
-  }
-}
-```
-
-The server expects the data files at `./data/vendors.db` and `./data/vulnerabilities.db` relative to where the process is started.
 
 ---
 
